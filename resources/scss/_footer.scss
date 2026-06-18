@@ -1,0 +1,41 @@
+@use 'variables' as *;
+
+// =============================================================================
+// FOOTER
+// =============================================================================
+.site-footer {
+    border-top: 1px solid $gold-15;
+    margin-top: 54px;
+    padding-top: 24px;
+    padding-bottom: 28px;
+
+    &__inner {
+        max-width: $container-content;
+        margin-inline: auto;
+        padding-inline: $padding-x;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        @media (max-width: $bp-md) {
+            padding-inline: $padding-x-sm;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+    }
+
+    &__copy {
+        font-size: 12.5px;
+        color: $color-text-faint;
+    }
+
+    &__atelier {
+        font-family: $font-serif;
+        font-style: italic;
+        font-size: 13px;
+        color: $color-text-faint;
+    }
+}

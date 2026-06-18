@@ -1,0 +1,112 @@
+@use 'variables' as *;
+
+// =============================================================================
+// HERO SECTION
+// =============================================================================
+.hero {
+    &__inner {
+        max-width: $container-content;
+        margin-inline: auto;
+        padding: 80px $padding-x 90px;
+        text-align: center;
+        animation: vaFade 0.9s ease-out both;
+
+        @media (max-width: $bp-md) {
+            padding: 52px $padding-x-sm 60px;
+        }
+    }
+}
+
+// Eyebrow
+.hero__eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-size: 11px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: $color-gold;
+    margin-bottom: 28px;
+
+    &::before,
+    &::after {
+        content: '';
+        display: inline-block;
+        width: 34px;
+        height: 1px;
+        background: $color-gold;
+    }
+}
+
+// H1
+.hero__title {
+    font-family: $font-display;
+    font-size: clamp(46px, 7.5vw, 94px);
+    line-height: 1.04;
+    letter-spacing: 0.01em;
+    margin-bottom: 30px;
+    color: $color-text;
+
+    &__sep {
+        color: $color-gold;
+        margin-inline: 8px;
+    }
+}
+
+// Image frame
+.hero__frame {
+    border: 1px solid $gold-40;
+    padding: 10px;
+    border-radius: 3px;
+    max-width: 880px;
+    margin-inline: auto;
+}
+
+.hero__image-wrap {
+    position: relative;
+    height: 58vh;
+    min-height: 420px;
+    overflow: hidden;
+    border-radius: 2px;
+
+    @media (max-width: $bp-md) {
+        height: 45vh;
+        min-height: 280px;
+    }
+}
+
+.hero__image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center 30%;
+    animation: vaKen 11s ease-out both;
+}
+
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba($color-bg, 0.1) 60%, rgba($color-bg, 0.55) 100%);
+}
+
+// Tagline
+.hero__tagline {
+    font-size: 17px;
+    line-height: 1.75;
+    color: $color-text-mid;
+    margin: 36px auto 32px;
+    max-width: 560px;
+
+    @media (max-width: $bp-md) {
+        font-size: 15px;
+    }
+}
+
+// CTA row
+.hero__cta {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}

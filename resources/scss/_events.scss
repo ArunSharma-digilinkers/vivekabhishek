@@ -1,0 +1,93 @@
+@use 'variables' as *;
+
+// =============================================================================
+// EVENTS — LIVE & IN SESSION
+// =============================================================================
+.events {
+    background: $color-bg-alt;
+    border-top: 1px solid $gold-15;
+
+    &__inner {
+        max-width: $container-narrow;
+        margin-inline: auto;
+        padding: $padding-section-md $padding-x;
+
+        @media (max-width: $bp-md) {
+            padding: 64px $padding-x-sm;
+        }
+    }
+
+    &__header {
+        margin-bottom: 42px;
+    }
+
+    &__list {
+        border-top: 1px solid $gold-12;
+    }
+}
+
+// Event row
+.event-row {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    gap: 28px;
+    align-items: center;
+    padding: 26px 4px;
+    border-bottom: 1px solid $gold-12;
+    transition: background 0.2s;
+
+    &:hover {
+        background: $gold-05;
+    }
+
+    @media (max-width: $bp-md) {
+        grid-template-columns: 80px 1fr;
+        gap: 16px;
+
+        .btn--sm { display: none; }
+        .event-row__soon { display: none; }
+    }
+
+    @media (max-width: $bp-sm) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.event-date {
+    &__day {
+        display: block;
+        font-family: $font-serif;
+        font-size: 34px;
+        line-height: 1;
+        color: $color-text;
+    }
+
+    &__month {
+        display: block;
+        font-size: 12px;
+        color: $color-text-muted;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-top: 4px;
+    }
+}
+
+.event-info {
+    &__title {
+        font-size: 19px;
+        color: $color-text;
+        margin-bottom: 6px;
+    }
+
+    &__venue {
+        font-size: 14px;
+        color: $color-text-muted;
+    }
+}
+
+.event-row__soon {
+    font-size: 12px;
+    color: $color-text-faint;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}

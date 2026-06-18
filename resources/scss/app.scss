@@ -1,0 +1,29 @@
+// =============================================================================
+// VIVEK | ABHISHEK — ATELIER
+// Entry point: imports all partials in dependency order
+// =============================================================================
+
+// 1. Tokens & config
+@use 'variables' as *;
+
+// 2. Base
+@use 'reset';
+@use 'animations';
+@use 'layout';
+
+// 3. Shared components
+@use 'components';
+
+// 4. Site furniture
+@use 'nav';
+
+// 5. Page sections (top → bottom)
+@use 'hero';
+@use 'about';
+@use 'release';
+@use 'filmography';
+@use 'events';
+@use 'video-gallery';
+@use 'photo-gallery';
+@use 'contact';
+@use 'footer';

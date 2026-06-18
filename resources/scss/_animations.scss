@@ -1,0 +1,52 @@
+@use 'variables' as *;
+
+// =============================================================================
+// KEYFRAMES
+// =============================================================================
+@keyframes vaFade {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes vaKen {
+    from { transform: scale(1.06); }
+    to   { transform: scale(1); }
+}
+
+// =============================================================================
+// SCROLL-TRIGGERED FADE — applied via JS Intersection Observer
+// =============================================================================
+.js-fade {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+
+    &.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+// Staggered children
+.js-fade-children > * {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+
+    @for $i from 1 through 10 {
+        &:nth-child(#{$i}) {
+            transition-delay: #{($i - 1) * 0.08}s;
+        }
+    }
+
+    &.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+}

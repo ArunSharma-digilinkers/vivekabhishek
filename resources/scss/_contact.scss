@@ -1,0 +1,113 @@
+@use 'variables' as *;
+
+// =============================================================================
+// CONTACT SECTION
+// =============================================================================
+.contact {
+    background: $color-bg-alt;
+    border-top: 1px solid $gold-20;
+
+    &__inner {
+        max-width: $container-content;
+        margin-inline: auto;
+        padding: $padding-section $padding-x;
+        text-align: center;
+
+        @media (max-width: $bp-md) {
+            padding: 64px $padding-x-sm;
+        }
+    }
+
+    &__eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: $color-gold;
+        display: block;
+        margin-bottom: 18px;
+    }
+
+    &__heading {
+        font-family: $font-serif;
+        font-weight: 400;
+        font-size: clamp(40px, 5vw, 64px);
+        line-height: 1.05;
+        margin-bottom: 22px;
+
+        em {
+            font-style: italic;
+            color: $color-gold;
+        }
+    }
+
+    &__tagline {
+        font-size: 16px;
+        color: $color-text-muted;
+        line-height: 1.7;
+        max-width: 440px;
+        margin-inline: auto;
+        margin-bottom: 24px;
+    }
+
+    &__email {
+        display: inline-block;
+        font-family: $font-serif;
+        font-size: 26px;
+        color: $color-gold;
+        text-decoration: none;
+        border-bottom: 1px solid $gold-40;
+        padding-bottom: 4px;
+        transition: border-color 0.2s, color 0.2s;
+
+        &:hover {
+            border-color: $color-gold;
+            color: $color-text;
+        }
+
+        @media (max-width: $bp-md) {
+            font-size: 18px;
+            word-break: break-all;
+        }
+    }
+}
+
+// Studio address cards
+.studios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 50px;
+    text-align: left;
+
+    @media (max-width: $bp-md) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.studio-card {
+    border: 1px solid $gold-20;
+    border-radius: 3px;
+    padding: 26px;
+
+    &__label {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: $color-gold;
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    &__address {
+        font-size: 15px;
+        color: $color-text-address;
+        line-height: 1.6;
+    }
+
+    &__phone {
+        font-size: 14px;
+        color: $color-text-muted;
+        margin-top: 12px;
+        display: block;
+    }
+}

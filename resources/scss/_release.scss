@@ -1,0 +1,107 @@
+@use 'variables' as *;
+
+// =============================================================================
+// NEW RELEASE SECTION
+// =============================================================================
+.release {
+    background: $color-bg-alt;
+    border-top: 1px solid $gold-15;
+    border-bottom: 1px solid $gold-15;
+
+    &__inner {
+        max-width: $container-content;
+        margin-inline: auto;
+        padding: $padding-section-md $padding-x;
+
+        @media (max-width: $bp-md) {
+            padding: 64px $padding-x-sm;
+        }
+    }
+
+    &__eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: $color-gold;
+        display: block;
+        margin-bottom: 36px;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 60px;
+        align-items: center;
+
+        @media (max-width: $bp-md) {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+    }
+}
+
+// Album cover placeholder
+.album-cover {
+    aspect-ratio: 1 / 1;
+    background: repeating-linear-gradient(
+        135deg,
+        $color-tile-light 0 14px,
+        $color-tile-dark  14px 28px
+    );
+    border: 1px solid $gold-30;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+
+    &__label {
+        font-family: $font-mono;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: $color-text-dim;
+    }
+
+    &__play {
+        font-family: $font-serif;
+        font-size: 34px;
+        color: #5c5440;
+    }
+}
+
+// Release info
+.release-info {
+    &__meta {
+        font-size: 12px;
+        color: $color-text-muted;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    &__title {
+        font-family: $font-serif;
+        font-weight: 400;
+        font-size: 58px;
+        line-height: 1;
+        margin-bottom: 18px;
+
+        @media (max-width: $bp-md) {
+            font-size: 42px;
+        }
+    }
+
+    &__desc {
+        font-size: 16px;
+        line-height: 1.75;
+        color: $color-text-nav;
+        max-width: 430px;
+        margin-bottom: 30px;
+    }
+
+    &__also {
+        margin-top: 28px;
+    }
+}

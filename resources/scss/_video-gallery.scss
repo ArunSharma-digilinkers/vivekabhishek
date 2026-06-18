@@ -1,0 +1,113 @@
+@use 'variables' as *;
+
+// =============================================================================
+// VIDEO GALLERY
+// =============================================================================
+.video-gallery {
+    &__inner {
+        max-width: $container-wide;
+        margin-inline: auto;
+        padding: $padding-section $padding-x;
+
+        @media (max-width: $bp-md) {
+            padding: 64px $padding-x-sm;
+        }
+    }
+
+    &__header {
+        margin-bottom: 36px;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+
+        @media (max-width: $bp-lg) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (max-width: $bp-sm) {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+// Video tile
+.video-tile {
+    position: relative;
+    background: repeating-linear-gradient(
+        135deg,
+        $color-tile-light 0 14px,
+        $color-tile-dark  14px 28px
+    );
+    border: 1px solid $gold-25;
+    border-radius: 3px;
+    overflow: hidden;
+    cursor: pointer;
+    display: block;
+
+    &:hover .video-tile__play { transform: scale(1.1); }
+    &:hover .video-tile__overlay { opacity: 1; }
+
+    &--featured {
+        grid-column: span 2;
+
+        @media (max-width: $bp-lg) { grid-column: span 1; }
+        @media (max-width: $bp-sm) { grid-column: span 1; }
+    }
+}
+
+.video-tile__inner {
+    aspect-ratio: 16 / 9;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-tile__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba($color-bg, 0.3);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.video-tile__play {
+    position: relative;
+    z-index: 1;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid $color-gold;
+    color: $color-gold;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, background 0.25s;
+    padding-left: 3px;
+
+    &:hover,
+    .video-tile:hover & {
+        background: $color-gold;
+        color: $color-bg;
+    }
+}
+
+.video-tile__label {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    font-size: 13px;
+    color: $color-text-mid;
+    z-index: 2;
+    line-height: 1.4;
+
+    &--mono {
+        font-family: $font-mono;
+        font-size: 12px;
+        color: $color-text-muted;
+    }
+}

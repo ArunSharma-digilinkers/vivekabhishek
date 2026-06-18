@@ -1,0 +1,101 @@
+@use 'variables' as *;
+
+// =============================================================================
+// SITE HEADER & NAV
+// =============================================================================
+.site-header {
+    border-bottom: 1px solid $gold-20;
+
+    &__inner {
+        max-width: $container-max;
+        margin-inline: auto;
+        padding: 30px $padding-x;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+
+        @media (max-width: $bp-md) {
+            padding: 20px $padding-x-sm;
+        }
+    }
+}
+
+// Logo
+.site-logo {
+    font-family: $font-display;
+    font-size: 25px;
+    letter-spacing: 0.02em;
+    color: $color-text;
+    white-space: nowrap;
+
+    &__sep {
+        color: $color-gold;
+        margin-inline: 4px;
+    }
+}
+
+// Nav
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+
+    @media (max-width: $bp-md) {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba($color-bg, 0.97);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        z-index: 200;
+
+        &.is-open {
+            display: flex;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            letter-spacing: 0.18em;
+        }
+    }
+}
+
+.nav-link {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $color-text-nav;
+    transition: color 0.2s;
+
+    &:hover {
+        color: $color-gold;
+    }
+}
+
+// Mobile hamburger
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    width: 28px;
+    cursor: pointer;
+    z-index: 201;
+
+    @media (max-width: $bp-md) {
+        display: flex;
+    }
+
+    span {
+        display: block;
+        height: 1px;
+        background: $color-text;
+        transition: transform 0.3s, opacity 0.3s;
+    }
+
+    &.is-active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    &.is-active span:nth-child(2) { opacity: 0; }
+    &.is-active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+}

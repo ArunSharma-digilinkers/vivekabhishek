@@ -1,0 +1,57 @@
+// =============================================================================
+// COLOURS
+// =============================================================================
+$color-bg:           #15130e;
+$color-bg-alt:       #1c1912;
+$color-gold:         #c9a96a;
+$color-gold-light:   #ddc18a;
+$color-text:         #ece4d3;
+$color-text-address: #d6ccb8;
+$color-text-mid:     #c2b8a3;
+$color-text-nav:     #bdb29c;
+$color-text-muted:   #a89e88;
+$color-text-dim:     #8a8068;
+$color-text-faint:   #7a715d;
+$color-tile-light:   #252118;
+$color-tile-dark:    #1f1c14;
+
+// Gold at various opacities
+$gold-05:  rgba(201, 169, 106, 0.05);
+$gold-12:  rgba(201, 169, 106, 0.12);
+$gold-15:  rgba(201, 169, 106, 0.15);
+$gold-20:  rgba(201, 169, 106, 0.20);
+$gold-22:  rgba(201, 169, 106, 0.22);
+$gold-25:  rgba(201, 169, 106, 0.25);
+$gold-30:  rgba(201, 169, 106, 0.30);
+$gold-40:  rgba(201, 169, 106, 0.40);
+$gold-50:  rgba(201, 169, 106, 0.50);
+
+// =============================================================================
+// TYPOGRAPHY
+// =============================================================================
+$font-serif:   'DM Serif Display', Georgia, serif;
+$font-display: 'Marcellus', Georgia, serif;
+$font-body:    'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-mono:    ui-monospace, 'Courier New', monospace;
+
+// =============================================================================
+// SPACING & LAYOUT
+// =============================================================================
+$container-max:       1240px;
+$container-content:   1000px;
+$container-narrow:    880px;
+$container-wide:      1120px;
+$container-gallery:   980px;
+
+$padding-section:     110px;
+$padding-section-md:  100px;
+$padding-x:           60px;
+$padding-x-sm:        24px;
+
+// =============================================================================
+// BREAKPOINTS
+// =============================================================================
+$bp-xl:   1200px;
+$bp-lg:   1024px;
+$bp-md:   768px;
+$bp-sm:   480px;

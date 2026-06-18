@@ -1,0 +1,206 @@
+@use 'variables' as *;
+
+// =============================================================================
+// EYEBROW LABEL
+// =============================================================================
+.eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-size: 11px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: $color-gold;
+    font-family: $font-body;
+
+    &__line {
+        display: inline-block;
+        width: 34px;
+        height: 1px;
+        background: $color-gold;
+        flex-shrink: 0;
+    }
+
+    &--left {
+        justify-content: flex-start;
+    }
+}
+
+// =============================================================================
+// SECTION HEADER (eyebrow + H2)
+// =============================================================================
+.section-header {
+    text-align: center;
+
+    &__eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: $color-gold;
+        display: block;
+    }
+
+    &__heading {
+        font-family: $font-serif;
+        font-weight: 400;
+        font-size: 46px;
+        line-height: 1.1;
+        margin-top: 14px;
+
+        @media (max-width: $bp-md) {
+            font-size: 34px;
+        }
+    }
+}
+
+// =============================================================================
+// BUTTONS
+// =============================================================================
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: $font-body;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 15px 32px;
+    border-radius: 2px;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+        opacity: 0.85;
+        transform: translateY(-1px);
+    }
+
+    &--primary {
+        background: $color-gold;
+        color: $color-bg;
+        border: none;
+    }
+
+    &--outline {
+        background: transparent;
+        color: $color-gold;
+        border: 1px solid $gold-50;
+
+        &:hover {
+            border-color: $color-gold;
+            opacity: 1;
+        }
+    }
+
+    &--sm {
+        font-size: 12px;
+        font-weight: 500;
+        padding: 11px 22px;
+    }
+}
+
+.btn-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+// =============================================================================
+// PILLS
+// =============================================================================
+.pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 13px;
+    color: $color-text-mid;
+    border: 1px solid $gold-30;
+    padding: 7px 15px;
+    border-radius: 30px;
+    line-height: 1;
+    transition: border-color 0.2s;
+
+    &:hover {
+        border-color: $gold-50;
+        color: $color-text;
+    }
+}
+
+.pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    &__label {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: $color-text-dim;
+        display: block;
+        margin-bottom: 13px;
+    }
+}
+
+// =============================================================================
+// BADGE
+// =============================================================================
+.badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $color-gold;
+    border: 1px solid $color-gold;
+    padding: 2px 9px;
+    border-radius: 20px;
+    vertical-align: middle;
+    margin-left: 8px;
+    line-height: 1.6;
+}
+
+// =============================================================================
+// SOCIAL ICONS
+// =============================================================================
+.social-icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 36px;
+}
+
+.social-icon {
+    width: 42px;
+    height: 42px;
+    border: 1px solid $gold-40;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-gold;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover {
+        background: $color-gold;
+        color: $color-bg;
+    }
+}
+
+// =============================================================================
+// GOLD DIVIDER LINE
+// =============================================================================
+.divider {
+    border: none;
+    border-top: 1px solid $gold-15;
+    margin: 0;
+
+    &--strong {
+        border-top-color: $gold-20;
+    }
+}

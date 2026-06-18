@@ -1,0 +1,96 @@
+@use 'variables' as *;
+
+// =============================================================================
+// FILMOGRAPHY / SELECTED WORK
+// =============================================================================
+.filmography {
+    &__inner {
+        max-width: $container-gallery;
+        margin-inline: auto;
+        padding: $padding-section $padding-x;
+
+        @media (max-width: $bp-md) {
+            padding: 64px $padding-x-sm;
+        }
+    }
+
+    &__header {
+        margin-bottom: 48px;
+    }
+
+    &__brands {
+        margin-top: 48px;
+    }
+}
+
+// Film row
+.film-list {
+    border-top: 1px solid $gold-12;
+}
+
+.film-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr 90px;
+    gap: 20px;
+    padding: 22px 4px;
+    border-bottom: 1px solid $gold-12;
+    align-items: center;
+    transition: background 0.2s;
+
+    &:hover {
+        background: $gold-05;
+    }
+
+    @media (max-width: $bp-lg) {
+        grid-template-columns: 70px 1fr 1fr 80px;
+        gap: 14px;
+    }
+
+    @media (max-width: $bp-md) {
+        grid-template-columns: 56px 1fr;
+        gap: 8px 14px;
+    }
+
+    &--upcoming {
+        .film-row__year { color: $color-gold-light; }
+        .film-row__title { color: $color-text; }
+    }
+}
+
+.film-row__year {
+    font-family: $font-serif;
+    font-size: 22px;
+    color: $color-gold;
+    line-height: 1;
+}
+
+.film-row__title {
+    font-size: 20px;
+    color: $color-text;
+
+    @media (max-width: $bp-md) {
+        font-size: 17px;
+    }
+}
+
+.film-row__role {
+    font-size: 13px;
+    color: $color-text-muted;
+
+    @media (max-width: $bp-md) {
+        grid-column: 2;
+        font-size: 12px;
+    }
+}
+
+.film-row__type {
+    font-size: 11px;
+    color: $color-text-faint;
+    text-align: right;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    @media (max-width: $bp-md) {
+        display: none;
+    }
+}
